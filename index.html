@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>실종 신고: 연말 독서모임 초대장</title>
+<title>실종신고 : 여독여독 모임장</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--bg:#dfe5e8;--paper:#f3f6f7;--ink:#16222b;--sub:#47576a;--red:#b3262e;--tape:#e0a800;--line:#b4c0c8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -122,6 +122,7 @@ const clues = [
     q: "모임장은 어떤 사랑 이야기를 가장 좋아할까요?",
     choices: ["처음부터 끝까지 완벽하고 행복한 사랑", "서로의 마음을 확인하고 무난하게 이어지는 사랑", "망했지만 그래서 더 아름답게 기억되는 사랑", "아무런 갈등 없이 달콤하기만 한 사랑"],
     correct: 2,
+    extra: "(병갑아....)",
     row: ["추정 은신처", C.place]
   },
   {
@@ -140,7 +141,7 @@ const norm = s => s.toLowerCase().replace(/[\s.,!?~'"‘’“”]/g, "");
 let solved = 0;
 const $ = id => document.getElementById(id);
 
-$("title").textContent = "실종 신고: " + C.host;
+$("title").textContent = "실종신고 : " + C.club + " 모임장";
 $("lead").textContent = "독서모임 ‘" + C.club + "’의 " + C.host + "이 연말을 앞두고 자취를 감췄습니다. 남겨진 미션 세 개를 순서대로 풀어 행방을 찾아주세요.";
 
 $("rows").innerHTML = ROWS.map(r =>
@@ -159,7 +160,7 @@ function render(){
     if (s === "locked") h += '<p class="note">앞선 미션을 먼저 풀어야 열립니다.</p>';
     else {
       h += "<p>" + c.story + "</p><p>" + c.q + "</p>";
-      if (s === "solved") h += '<p class="note">정답: ' + c.choices[c.correct] + "</p>" + '<img class="ph' + (i === 0 || i === 2 ? ' full' : '') + '" alt="미션 ' + (i + 1) + ' 정답 사진" src="' + PHOTOS[i] + '">';
+      if (s === "solved") h += '<p class="note">정답: ' + c.choices[c.correct] + (c.extra ? ' <span style="color:var(--red);font-weight:700">' + c.extra + "</span>" : "") + "</p>" + '<img class="ph' + (i === 0 || i === 2 ? ' full' : '') + '" alt="미션 ' + (i + 1) + ' 정답 사진" src="' + PHOTOS[i] + '">';
       else h += '<div class="opts">' + c.choices.map((t, k) => '<button class="opt" type="button" data-i="' + k + '">' + (k + 1) + '. ' + t + '</button>').join('') + '</div><p class="msg" aria-live="polite"></p>';
     }
     el.innerHTML = h;
