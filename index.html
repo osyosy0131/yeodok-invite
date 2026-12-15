@@ -192,10 +192,6 @@ function bind(el, c){
   el.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
     if (+b.dataset.i === c.correct){
       solved++; render();
-      if (solved === clues.length){
-        const rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-        $("found").scrollIntoView({behavior: rm ? "auto" : "smooth", block: "start"});
-      }
     } else {
       b.disabled = true;
       msg.textContent = "땡! 다른 선지를 골라보세요.";
