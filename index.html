@@ -172,6 +172,13 @@ function render(){
       else h += '<div class="opts">' + c.choices.map((t, k) => '<button class="opt" type="button" data-i="' + k + '">' + (k + 1) + '. ' + t + '</button>').join('') + '</div><p class="msg" aria-live="polite"></p>';
     }
     el.innerHTML = h;
+    if (s === "solved" && i === clues.length - 1){
+      el.insertAdjacentHTML("beforeend", '<button class="go" type="button" style="display:block;margin:18px auto 0">다음으로 ↓</button>');
+      el.lastElementChild.addEventListener("click", () => {
+        const rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+        $("found").scrollIntoView({behavior: rm ? "auto" : "smooth", block: "start"});
+      });
+    }
     $("clues").appendChild(el);
     if (s === "active") bind(el, c);
   });
